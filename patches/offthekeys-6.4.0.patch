@@ -16,6 +16,25 @@ index 21c94a9..2b89e24 100644
          minSdk = projectMinSdk.toInt()
          targetSdk = projectTargetSdk.toInt()
          versionCode = projectVersionCode.toInt()
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index a9379b5..2621c0a 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -1,4 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
++<!-- Modified for Offthekeys: remove Play billing permission. -->
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:tools="http://schemas.android.com/tools">
+ 
+@@ -8,7 +9,7 @@
+     <!-- Buying credit packs for Dictate Cloud. The billing library declares this itself, but
+          stating it here keeps it visible: without it in the uploaded build, the Play Console
+          will not let in-app products be created at all. -->
+-    <uses-permission android:name="com.android.vending.BILLING"/>
++    <uses-permission android:name="com.android.vending.BILLING" tools:node="remove"/>
+ 
+     <!-- Permission needed to record audio for Dictate voice transcription -->
+     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
 diff --git a/app/src/main/assets/license/project_license.txt b/app/src/main/assets/license/project_license.txt
 index 9f2d890..dd220f5 100644
 --- a/app/src/main/assets/license/project_license.txt
@@ -111,6 +130,24 @@ index 9f2d890..dd220f5 100644
 +    P. Lison & J. Tiedemann (2016), "OpenSubtitles2016: Extracting Large Parallel
 +    Corpora from Movie and TV Subtitles", LREC 2016. Only aggregate word counts
 +    are used; no source text is redistributed.
+diff --git a/app/src/main/kotlin/dev/patrickgold/florisboard/app/Routes.kt b/app/src/main/kotlin/dev/patrickgold/florisboard/app/Routes.kt
+index 60bbb49..6b271e1 100644
+--- a/app/src/main/kotlin/dev/patrickgold/florisboard/app/Routes.kt
++++ b/app/src/main/kotlin/dev/patrickgold/florisboard/app/Routes.kt
+@@ -1,3 +1,4 @@
++// Modified for Offthekeys: disable the retired paid cloud provider, 2026.
+ /*
+  * Copyright (C) 2021-2025 The FlorisBoard Contributors
+  *
+@@ -409,7 +410,7 @@ object Routes {
+             composableWithDeepLink(Settings.DictateProviders::class) { DictateProvidersScreen() }
+             composableWithDeepLink(Settings.DictateProvidersAdd::class) { DictateAddProviderScreen() }
+             composableWithDeepLink(Settings.DictateMappings::class) { DictateMappingsScreen() }
+-            composableWithDeepLink(Settings.DictateCloud::class) { DictateCloudScreen() }
++            composableWithDeepLink(Settings.DictateCloud::class) { DictateProvidersScreen() }
+             composableWithDeepLink(Settings.DictateProxy::class) { DictateProxyScreen() }
+             composableWithDeepLink(Settings.DictateWear::class) { DictateWearScreen() }
+             composableWithDeepLink(Settings.DictateRewording::class) { DictateRewordingScreen() }
 diff --git a/app/src/main/kotlin/dev/patrickgold/florisboard/app/WhatsNewTour.kt b/app/src/main/kotlin/dev/patrickgold/florisboard/app/WhatsNewTour.kt
 index 3932a01..87bcaa4 100644
 --- a/app/src/main/kotlin/dev/patrickgold/florisboard/app/WhatsNewTour.kt
@@ -138,7 +175,7 @@ index 3932a01..87bcaa4 100644
          icon = Icons.Filled.ContentCut,
          eyebrow = R.string.apptour60__speedup_eyebrow,
 diff --git a/app/src/main/kotlin/dev/patrickgold/florisboard/app/settings/dictate/DictateAddProviderScreen.kt b/app/src/main/kotlin/dev/patrickgold/florisboard/app/settings/dictate/DictateAddProviderScreen.kt
-index 82ecfe9..c8d2799 100644
+index 82ecfe9..94bbb22 100644
 --- a/app/src/main/kotlin/dev/patrickgold/florisboard/app/settings/dictate/DictateAddProviderScreen.kt
 +++ b/app/src/main/kotlin/dev/patrickgold/florisboard/app/settings/dictate/DictateAddProviderScreen.kt
 @@ -1,3 +1,4 @@
@@ -146,16 +183,6 @@ index 82ecfe9..c8d2799 100644
  /*
   * Copyright (C) 2026 DevEmperor (Dictate)
   *
-@@ -87,6 +88,9 @@ fun DictateAddProviderScreen() = FlorisScreen {
-         val activeIds = setOf(transcriptionId, rewordingId)
-         val shown = ProviderRegistry.presets
-             .filterNot { ProviderListing.isListed(it, accounts, activeIds, isInstalled) }
-+            .filter { it.id != dev.patrickgold.florisboard.dictate.provider.ProviderRegistry.CLOUD.id }   // Offthekeys
-+            .filter { it.id != dev.patrickgold.florisboard.dictate.provider.ProviderRegistry.CLOUD.id }   // Offthekeys
-+            .filter { it.id != dev.patrickgold.florisboard.dictate.provider.ProviderRegistry.CLOUD.id }   // Offthekeys
-             .filter { ProviderListing.matches(it, query, filters) }
- 
-         OutlinedTextField(
 diff --git a/app/src/main/kotlin/dev/patrickgold/florisboard/app/settings/search/SettingsSearchIndex.kt b/app/src/main/kotlin/dev/patrickgold/florisboard/app/settings/search/SettingsSearchIndex.kt
 index 66fdafb..4032803 100644
 --- a/app/src/main/kotlin/dev/patrickgold/florisboard/app/settings/search/SettingsSearchIndex.kt
@@ -184,7 +211,7 @@ index 66fdafb..4032803 100644
          SettingsSearchEntry(R.string.dictate__proxy_title, R.string.dictate__providers_title, Routes.Settings.DictateProviders, parentRes = R.string.dictate__title, anchor = "dictate__proxy_title"),
          SettingsSearchEntry(R.string.dictate__providers_active_rewording, R.string.dictate__providers_title, Routes.Settings.DictateProviders, parentRes = R.string.dictate__title, anchor = "dictate__providers_active_rewording"),
 diff --git a/app/src/main/kotlin/dev/patrickgold/florisboard/app/setup/SetupScreen.kt b/app/src/main/kotlin/dev/patrickgold/florisboard/app/setup/SetupScreen.kt
-index 1a2009a..1628b97 100644
+index 1a2009a..d86ca27 100644
 --- a/app/src/main/kotlin/dev/patrickgold/florisboard/app/setup/SetupScreen.kt
 +++ b/app/src/main/kotlin/dev/patrickgold/florisboard/app/setup/SetupScreen.kt
 @@ -1,3 +1,4 @@
@@ -192,7 +219,15 @@ index 1a2009a..1628b97 100644
  /*
   * Copyright (C) 2021-2025 The FlorisBoard Contributors
   *
-@@ -832,15 +833,6 @@ private fun FlorisStepLayoutScope.ProviderChoice(
+@@ -226,6 +227,7 @@ internal fun isProviderConfigured(
+     providerId: String,
+     isModelInstalled: (String) -> Boolean,
+ ): Boolean {
++    if (providerId == ProviderRegistry.CLOUD.id) return false
+     val account = accounts.getOrEmpty(providerId)
+     if (ProviderRegistry.byId(providerId)?.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE) {
+         // Same resolution as the dictation path: a blank pick means the preset's default model.
+@@ -832,15 +834,6 @@ private fun FlorisStepLayoutScope.ProviderChoice(
      StepText(stringRes(R.string.setup__provider__choose_intro))
      Spacer(modifier = Modifier.height(16.dp))
  
@@ -208,8 +243,143 @@ index 1a2009a..1628b97 100644
      ChoiceCard(
          title = stringRes(R.string.setup__provider__choice_own_title),
          body = stringRes(R.string.setup__provider__choice_own_body),
+diff --git a/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/DictateController.kt b/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/DictateController.kt
+index 8374133..c510ccd 100644
+--- a/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/DictateController.kt
++++ b/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/DictateController.kt
+@@ -1,3 +1,4 @@
++// Modified for Offthekeys: disable the retired paid cloud provider, 2026.
+ /*
+  * Copyright (C) 2026 DevEmperor (Dictate)
+  *
+@@ -4954,7 +4955,7 @@ object DictateController {
+     /** Resolves the registry preset (base URL, defaults, headers) backing [account]. */
+     private fun presetFor(account: ProviderAccount): ProviderPreset = when {
+         account.isCustom -> ProviderRegistry.custom(account.customBaseUrl, realtime = account.customRealtime)
+-        else -> ProviderRegistry.byId(account.providerId) ?: ProviderRegistry.OPENAI
++        else -> ProviderRegistry.runtimePreset(account.providerId)
+     }
+ 
+     /**
+@@ -4997,6 +4998,14 @@ object DictateController {
+     private fun refuseIfNoCredential(context: Context): Boolean {
+         val account = prefs.dictate.providerAccounts.get()
+             .getOrEmpty(prefs.dictate.transcriptionProviderId.get())
++        if (account.providerId == ProviderRegistry.CLOUD.id) {
++            _state.value = UiState.Error(
++                message = context.getString(R.string.dictate__error_no_api_key),
++                kind = DictateApiException.Kind.INVALID_API_KEY,
++                action = ErrorAction.OPEN_SETTINGS,
++            )
++            return true
++        }
+         if (account.apiKey.isNotBlank() || !requiresKey(account)) return false
+         _state.value = missingCredentialError(context, account)
+         return true
+diff --git a/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/cloud/DictateCloud.kt b/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/cloud/DictateCloud.kt
+index b0d02e3..f9ddd95 100644
+--- a/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/cloud/DictateCloud.kt
++++ b/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/cloud/DictateCloud.kt
+@@ -1,3 +1,4 @@
++// Modified for Offthekeys: disable the retired paid cloud provider, 2026.
+ /*
+  * Copyright (C) 2026 DevEmperor (Dictate)
+  *
+@@ -163,8 +164,7 @@ object DictateCloud {
+      * redirecting their dictation would be a decision made on their behalf.
+      */
+     suspend fun activate() {
+-        prefs.dictate.transcriptionProviderId.set(ProviderRegistry.CLOUD.id)
+-        prefs.dictate.rewordingProviderId.set(ProviderRegistry.CLOUD.id)
++        // Offthekeys has no paid cloud service.
+     }
+ 
+     /**
+diff --git a/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/cloud/DictateCloudApi.kt b/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/cloud/DictateCloudApi.kt
+index 202df32..bb6db00 100644
+--- a/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/cloud/DictateCloudApi.kt
++++ b/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/cloud/DictateCloudApi.kt
+@@ -1,3 +1,4 @@
++// Modified for Offthekeys: disable the retired paid cloud provider, 2026.
+ /*
+  * Copyright (C) 2026 DevEmperor (Dictate)
+  *
+@@ -218,18 +219,7 @@ object DictateCloudApi {
+     }
+ 
+     private suspend inline fun <reified T> call(request: Request): T {
+-        val response = try {
+-            client().newCall(request).await()
+-        } catch (e: IOException) {
+-            throw DictateCloudException(0, "unreachable", e.message ?: "Network error")
+-        }
+-        val body = response.use { it.body.string() }
+-        if (!response.isSuccessful) throw errorFrom(response.code, body)
+-        return try {
+-            json.decodeFromString<T>(body)
+-        } catch (e: Exception) {
+-            throw DictateCloudException(response.code, "bad_response", e.message ?: "Unreadable reply")
+-        }
++        throw DictateCloudException(0, "disabled", "Dictate Cloud is disabled in Offthekeys")
+     }
+ 
+     /**
+diff --git a/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/importer/ImportTranscriber.kt b/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/importer/ImportTranscriber.kt
+index 6bbb022..5b1b603 100644
+--- a/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/importer/ImportTranscriber.kt
++++ b/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/importer/ImportTranscriber.kt
+@@ -1,3 +1,4 @@
++// Modified for Offthekeys: disable the retired paid cloud provider, 2026.
+ /*
+  * Copyright (C) 2026 DevEmperor (Dictate)
+  *
+@@ -349,6 +350,6 @@ object ImportTranscriber {
+ 
+     fun presetFor(account: ProviderAccount) = when {
+         account.isCustom -> ProviderRegistry.custom(account.customBaseUrl, realtime = account.customRealtime)
+-        else -> ProviderRegistry.byId(account.providerId) ?: ProviderRegistry.OPENAI
++        else -> ProviderRegistry.runtimePreset(account.providerId)
+     }
+ }
+diff --git a/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/importer/TranscribeShareScreen.kt b/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/importer/TranscribeShareScreen.kt
+index c48164d..89669c0 100644
+--- a/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/importer/TranscribeShareScreen.kt
++++ b/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/importer/TranscribeShareScreen.kt
+@@ -1,3 +1,4 @@
++// Modified for Offthekeys: disable the retired paid cloud provider, 2026.
+ /*
+  * Copyright (C) 2026 DevEmperor (Dictate)
+  *
+@@ -713,7 +714,7 @@ private suspend fun rewordWith(context: Context, promptBody: String, transcript:
+     val account = accounts.getOrEmpty(prefs.dictate.rewordingProviderId.get())
+     val preset = when {
+         account.isCustom -> ProviderRegistry.custom(account.customBaseUrl, realtime = account.customRealtime)
+-        else -> ProviderRegistry.byId(account.providerId) ?: ProviderRegistry.OPENAI
++        else -> ProviderRegistry.runtimePreset(account.providerId)
+     }
+     val apiKey = account.apiKey.ifBlank {
+         accounts.getOrEmpty(prefs.dictate.transcriptionProviderId.get()).apiKey
+diff --git a/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/provider/ProviderAccount.kt b/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/provider/ProviderAccount.kt
+index 0436248..7822bf4 100644
+--- a/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/provider/ProviderAccount.kt
++++ b/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/provider/ProviderAccount.kt
+@@ -1,3 +1,4 @@
++// Modified for Offthekeys: disable the retired paid cloud provider, 2026.
+ /*
+  * Copyright (C) 2026 DevEmperor (Dictate)
+  *
+@@ -300,7 +301,8 @@ data class ProviderAccounts(
+ 
+     /** Returns the stored account or a fresh empty one for [providerId] (never null). */
+     fun getOrEmpty(providerId: String): ProviderAccount =
+-        accounts[providerId] ?: ProviderAccount(providerId = providerId)
++        if (providerId == ProviderRegistry.CLOUD.id) ProviderAccount(providerId = providerId)
++        else accounts[providerId] ?: ProviderAccount(providerId = providerId)
+ 
+     /** Returns a copy with [account] inserted/replaced under its own id. */
+     fun put(account: ProviderAccount): ProviderAccounts =
 diff --git a/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/provider/ProviderListing.kt b/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/provider/ProviderListing.kt
-index e466da0..99e37df 100644
+index e466da0..b4d2b9c 100644
 --- a/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/provider/ProviderListing.kt
 +++ b/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/provider/ProviderListing.kt
 @@ -1,3 +1,4 @@
@@ -226,6 +396,67 @@ index e466da0..99e37df 100644
  
      /**
       * Whether [preset] can be used right now.
+@@ -46,6 +47,7 @@ object ProviderListing {
+         accounts: ProviderAccounts,
+         isModelInstalled: (String) -> Boolean,
+     ): Boolean {
++        if (preset.id == ProviderRegistry.CLOUD.id) return false
+         if (preset.transcriptionApi == TranscriptionApi.LOCAL_ONDEVICE) {
+             val account = accounts.getOrEmpty(preset.id)
+             val oneShot = account.transcriptionModel.ifBlank { preset.defaultTranscriptionModel.orEmpty() }
+@@ -67,7 +69,7 @@ object ProviderListing {
+         accounts: ProviderAccounts,
+         activeIds: Set<String>,
+         isModelInstalled: (String) -> Boolean,
+-    ): Boolean = preset.id in pinnedIds || preset.id in activeIds || isSetUp(preset, accounts, isModelInstalled)
++    ): Boolean = preset.id != ProviderRegistry.CLOUD.id && (preset.id in pinnedIds || preset.id in activeIds || isSetUp(preset, accounts, isModelInstalled))
+ 
+     /**
+      * Whether an active-provider picker offers [preset]: set up, or already the choice.
+@@ -80,7 +82,7 @@ object ProviderListing {
+         accounts: ProviderAccounts,
+         selectedId: String,
+         isModelInstalled: (String) -> Boolean,
+-    ): Boolean = preset.id == selectedId || isSetUp(preset, accounts, isModelInstalled)
++    ): Boolean = preset.id != ProviderRegistry.CLOUD.id && (preset.id == selectedId || isSetUp(preset, accounts, isModelInstalled))
+ 
+     /**
+      * What the transcription picker offers, as `id to name`, in the order it offers them: the pickable
+diff --git a/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/wear/PhoneTranscriber.kt b/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/wear/PhoneTranscriber.kt
+index ea5ee6c..b5b8e3d 100644
+--- a/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/wear/PhoneTranscriber.kt
++++ b/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/wear/PhoneTranscriber.kt
+@@ -1,3 +1,4 @@
++// Modified for Offthekeys: disable the retired paid cloud provider, 2026.
+ /*
+  * Copyright (C) 2026 DevEmperor (Dictate)
+  *
+@@ -134,6 +135,6 @@ object PhoneTranscriber {
+ 
+     private fun presetFor(account: ProviderAccount) = when {
+         account.isCustom -> ProviderRegistry.custom(account.customBaseUrl, realtime = account.customRealtime)
+-        else -> ProviderRegistry.byId(account.providerId) ?: ProviderRegistry.OPENAI
++        else -> ProviderRegistry.runtimePreset(account.providerId)
+     }
+ }
+diff --git a/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/wear/PhoneWearSettingsResolver.kt b/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/wear/PhoneWearSettingsResolver.kt
+index d44f2e4..0b0751c 100644
+--- a/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/wear/PhoneWearSettingsResolver.kt
++++ b/app/src/main/kotlin/dev/patrickgold/florisboard/dictate/wear/PhoneWearSettingsResolver.kt
+@@ -1,3 +1,4 @@
++// Modified for Offthekeys: disable the retired paid cloud provider, 2026.
+ /*
+  * Copyright (C) 2026 DevEmperor (Dictate)
+  *
+@@ -103,7 +104,7 @@ object PhoneWearSettingsResolver {
+ 
+     private fun presetFor(account: ProviderAccount) = when {
+         account.isCustom -> ProviderRegistry.custom(account.customBaseUrl, realtime = account.customRealtime)
+-        else -> ProviderRegistry.byId(account.providerId) ?: ProviderRegistry.OPENAI
++        else -> ProviderRegistry.runtimePreset(account.providerId)
+     }
+ 
+     /**
 diff --git a/app/src/main/res/drawable-hdpi/ic_app_icon_foreground.webp b/app/src/main/res/drawable-hdpi/ic_app_icon_foreground.webp
 index 0ac12c51ca42c1c48acf462f9b2eeff2560aa2bc..83f8efe680e873e58b2ce09161a3f6bf0c0c4865 100644
 GIT binary patch
@@ -13947,8 +14178,121 @@ index 078e4e8..45b61f6 100644
  
      <!-- On-device translation (issue #424). Language names come from the system and need no strings. -->
      <string name="settings__translation__title" comment="Title of the translation settings screen and its entry on the settings home">Translation</string>
+diff --git a/app/src/test/kotlin/dev/patrickgold/florisboard/app/setup/ProviderConfiguredTest.kt b/app/src/test/kotlin/dev/patrickgold/florisboard/app/setup/ProviderConfiguredTest.kt
+index b8ad361..bf09bac 100644
+--- a/app/src/test/kotlin/dev/patrickgold/florisboard/app/setup/ProviderConfiguredTest.kt
++++ b/app/src/test/kotlin/dev/patrickgold/florisboard/app/setup/ProviderConfiguredTest.kt
+@@ -1,3 +1,4 @@
++// Modified for Offthekeys: disable the retired paid cloud provider, 2026.
+ /*
+  * Copyright (C) 2026 DevEmperor (Dictate)
+  *
+@@ -71,11 +72,11 @@ class ProviderConfiguredTest {
+      * credential is the wallet token, and without one there is nothing to dictate with.
+      */
+     @Test
+-    fun `Dictate Cloud without a wallet is not set up`() {
++    fun `Dictate Cloud cannot be set up even with a restored wallet`() {
+         val cloud = ProviderRegistry.CLOUD.id
+         assertTrue(ProviderAccount(providerId = cloud).requiresCredential)
+         assertFalse(isProviderConfigured(accountsOf(), cloud, installed()))
+-        assertTrue(
++        assertFalse(
+             isProviderConfigured(accountsOf(ProviderAccount(providerId = cloud, apiKey = "token")), cloud, installed()),
+         )
+     }
+diff --git a/app/src/test/kotlin/dev/patrickgold/florisboard/dictate/provider/ProviderListingTest.kt b/app/src/test/kotlin/dev/patrickgold/florisboard/dictate/provider/ProviderListingTest.kt
+index 1334986..55c5b7f 100644
+--- a/app/src/test/kotlin/dev/patrickgold/florisboard/dictate/provider/ProviderListingTest.kt
++++ b/app/src/test/kotlin/dev/patrickgold/florisboard/dictate/provider/ProviderListingTest.kt
+@@ -1,3 +1,4 @@
++// Modified for Offthekeys: disable the retired paid cloud provider, 2026.
+ /*
+  * Copyright (C) 2026 DevEmperor (Dictate)
+  *
+@@ -33,8 +34,8 @@ class ProviderListingTest {
+             .map { it.id }
+ 
+     @Test
+-    fun `a fresh install lists the two pinned providers and nothing else`() {
+-        assertEquals(listOf(ProviderRegistry.CLOUD.id, ProviderRegistry.LOCAL.id), listed(accountsOf()))
++    fun `a fresh install lists the local pinned provider and nothing else`() {
++        assertEquals(listOf(ProviderRegistry.LOCAL.id), listed(accountsOf()))
+     }
+ 
+     @Test
+@@ -85,12 +86,17 @@ class ProviderListingTest {
+ 
+     // Pinned is about the providers screen: a picker still offers Dictate Cloud only once there is credit.
+     @Test
+-    fun `Dictate Cloud is always listed but only pickable with a wallet`() {
++    fun `restored Dictate Cloud wallet cannot be selected`() {
+         val cloud = ProviderRegistry.CLOUD
+-        assertTrue(ProviderListing.isListed(cloud, accountsOf(), emptySet(), nothingInstalled))
++        assertFalse(ProviderListing.isListed(cloud, accountsOf(), setOf(cloud.id), nothingInstalled))
+         assertFalse(ProviderListing.isPickable(cloud, accountsOf(), selectedId = "", nothingInstalled))
+         val funded = accountsOf(ProviderAccount(providerId = cloud.id, apiKey = "wallet-token"))
+-        assertTrue(ProviderListing.isPickable(cloud, funded, selectedId = "", nothingInstalled))
++        assertFalse(ProviderListing.isPickable(cloud, funded, selectedId = cloud.id, nothingInstalled))
++        assertFalse(funded.getOrEmpty(cloud.id).hasKey)
++        assertEquals(cloud, ProviderRegistry.runtimePreset(cloud.id))
++        assertTrue(ProviderRegistry.isDisabledCloudHost("api.dictatekeyboard.com"))
++        assertTrue(ProviderRegistry.isDisabledCloudHost("offthekeys-disabled.invalid"))
++        assertFalse(ProviderRegistry.isDisabledCloudHost("api.groq.com"))
+     }
+ 
+     // Issue #431: the keyboard's picker and the settings dialog offer one and the same list.
+diff --git a/gradle.properties b/gradle.properties
+index ca64658..81a4c50 100644
+--- a/gradle.properties
++++ b/gradle.properties
+@@ -1,3 +1,4 @@
++# Modified for Offthekeys: release version.
+ android.nonFinalResIds=true
+ android.nonTransitiveRClass=true
+ android.useAndroidX=true
+@@ -13,5 +14,5 @@ projectMinSdk=26
+ projectTargetSdk=36
+ projectCompileSdk=36
+ 
+-projectVersionCode=142
+-projectVersionName=6.4.0
++projectVersionCode=143
++projectVersionName=6.4.0-offthekeys.1
+diff --git a/lib/dictate-core/src/main/kotlin/dev/patrickgold/florisboard/dictate/provider/OpenAiCompatibleClient.kt b/lib/dictate-core/src/main/kotlin/dev/patrickgold/florisboard/dictate/provider/OpenAiCompatibleClient.kt
+index ca008a8..83ee511 100644
+--- a/lib/dictate-core/src/main/kotlin/dev/patrickgold/florisboard/dictate/provider/OpenAiCompatibleClient.kt
++++ b/lib/dictate-core/src/main/kotlin/dev/patrickgold/florisboard/dictate/provider/OpenAiCompatibleClient.kt
+@@ -1,3 +1,4 @@
++// Modified for Offthekeys: disable the retired paid cloud provider, 2026.
+ /*
+  * Copyright (C) 2026 DevEmperor (Dictate)
+  *
+@@ -1240,6 +1241,9 @@ class OpenAiCompatibleClient(
+         onRetry: (attempt: Int) -> Unit = {},
+         diagnosticLabel: String? = null,
+     ): String {
++        if (ProviderRegistry.isDisabledCloudHost(request.url.host)) {
++            throw DictateApiException(DictateApiException.Kind.INVALID_API_KEY, "Dictate Cloud is disabled in Offthekeys")
++        }
+         var attempt = 0
+         // From the first attempt on, so that the pauses between attempts count as the waiting they are.
+         val firstStartedNanos = System.nanoTime()
+@@ -1410,6 +1414,12 @@ class OpenAiCompatibleClient(
+             .readTimeout(timeout)
+             .writeTimeout(timeout)
+             .eventListenerFactory { call -> HttpCallDiagnostics.listenerFor(call.request()) }
++            .addNetworkInterceptor { chain ->
++                if (ProviderRegistry.isDisabledCloudHost(chain.request().url.host)) {
++                    throw IOException("Dictate Cloud is disabled in Offthekeys")
++                }
++                chain.proceed(chain.request())
++            }
+         config.proxy?.let { proxy ->
+             builder.proxy(proxy.toJavaProxy())
+             if (proxy.type == Proxy.Type.HTTP && proxy.hasCredentials) {
 diff --git a/lib/dictate-core/src/main/kotlin/dev/patrickgold/florisboard/dictate/provider/ProviderRegistry.kt b/lib/dictate-core/src/main/kotlin/dev/patrickgold/florisboard/dictate/provider/ProviderRegistry.kt
-index aea0df6..0ebc1a1 100644
+index aea0df6..999e22c 100644
 --- a/lib/dictate-core/src/main/kotlin/dev/patrickgold/florisboard/dictate/provider/ProviderRegistry.kt
 +++ b/lib/dictate-core/src/main/kotlin/dev/patrickgold/florisboard/dictate/provider/ProviderRegistry.kt
 @@ -1,3 +1,4 @@
@@ -13956,7 +14300,16 @@ index aea0df6..0ebc1a1 100644
  /*
   * Copyright (C) 2026 DevEmperor (Dictate)
   *
-@@ -910,7 +911,7 @@ object ProviderRegistry {
+@@ -194,7 +195,7 @@ object ProviderRegistry {
+     val CLOUD = ProviderPreset(
+         id = "cloud",
+         displayName = "Dictate Cloud",
+-        baseUrl = "https://api.dictatekeyboard.com/v1/",
++        baseUrl = "https://offthekeys-disabled.invalid/v1/",
+         capabilities = CHAT_AND_STT,
+         supportsDynamicModels = false,
+         apiKeyUrl = null,
+@@ -910,13 +911,22 @@ object ProviderRegistry {
  
      /** All built-in presets in display order. The custom option is added by the UI on top of these. */
      val presets: List<ProviderPreset> = listOf(
@@ -13965,3 +14318,18 @@ index aea0df6..0ebc1a1 100644
          ELEVENLABS, DEEPGRAM, ASSEMBLYAI, AZURE, XAI, DEEPSEEK, SILICONFLOW, SCALEWAY, OVHCLOUD,
          OLLAMA, LOCAL,
      )
+ 
+     fun byId(id: String): ProviderPreset? = presets.firstOrNull { it.id == id }
+ 
++    // Do not fall back to OpenAI with a restored Dictate Cloud wallet token.
++    fun runtimePreset(id: String): ProviderPreset =
++        if (id == CLOUD.id) CLOUD else byId(id) ?: OPENAI
++
++    fun isDisabledCloudHost(host: String): Boolean =
++        host.equals("offthekeys-disabled.invalid", ignoreCase = true) ||
++            host.equals("dictatekeyboard.com", ignoreCase = true) ||
++            host.endsWith(".dictatekeyboard.com", ignoreCase = true)
++
+     /**
+      * The data-residency region [customBaseUrl] selects on [preset] (issue #403).
+      *

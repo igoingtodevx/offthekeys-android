@@ -2,7 +2,7 @@
 
 **Freedom from your keyboard.**
 
-This is the Android version of Offthekeys. It is a build of [Dictate Keyboard](https://github.com/DevEmperor/DictateKeyboard) by DevEmperor, with a different name, icon and application ID. The original paid Dictate Cloud service is removed from the provider registry and the relevant setup screens. The keyboard and transcription features come from upstream.
+This is the Android version of Offthekeys. It is a build of [Dictate Keyboard](https://github.com/DevEmperor/DictateKeyboard) by DevEmperor, with a different name, icon and application ID. The paid Dictate Cloud provider is disabled in the registry, settings routes and network layer. Existing backups containing its wallet cannot activate it. Other upstream providers remain available. The keyboard and transcription features come from upstream.
 
 [Download the APK](https://sejerlaenner.tech/tools/offthekeys) · [Windows version](https://github.com/igoingtodevx/offthekeys-windows)
 
@@ -25,6 +25,8 @@ To obtain the complete modified source, run:
 ```bash
 ./build.sh --prepare-only
 ```
+
+The current source version is 6.4.0-offthekeys.1 (version code 143). The previous signed APK remains the stable download until the new build is tested on a device.
 
 For a local ARM64 build, install JDK 21, the Android SDK command-line tools, Git, Python, zip and the upstream native build prerequisites. Set `ANDROID_HOME`, accept the SDK licences, then run:
 

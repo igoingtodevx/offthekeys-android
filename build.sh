@@ -32,7 +32,7 @@ bash tools/bergamot/build-android.sh arm64-v8a
   -Pkotlin.compiler.execution.strategy=in-process :app:assembleRelease
 mapfile -t APK < <(find app/build/outputs/apk/release -maxdepth 1 -name '*-unsigned.apk')
 [ "${#APK[@]}" = 1 ] || { echo "Expected exactly one unsigned APK" >&2; exit 1; }
-OUT="$ROOT/dist/Offthekeys-6.4.0-arm64-unsigned.apk"
+OUT="$ROOT/dist/Offthekeys-6.4.0-offthekeys.1-arm64-unsigned.apk"
 cp "${APK[0]}" "$SRC/stripped.apk"
 zip -q -d "$SRC/stripped.apk" 'lib/armeabi-v7a/*' 'lib/x86_64/*' || true
 "$ANDROID_HOME/build-tools/$BUILD_TOOLS/zipalign" -p -f 4 "$SRC/stripped.apk" "$OUT"
