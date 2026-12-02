@@ -7,7 +7,9 @@ FlorisBoard Contributors (original author Patrick Goldinger).
 Apache License 2.0. See LICENSE and UPSTREAM-NOTICE.
 
 The patch in patches/ modifies application branding, the application ID,
-launcher artwork, and availability of the upstream paid cloud provider.
+launcher artwork, and availability of the upstream paid cloud provider. The
+Offthekeys 6.4.0-offthekeys.1 patch also disables the retired cloud runtime,
+blocks its network requests, removes billing permission, and adjusts tests.
 The complete list of modified upstream files is in patches/modified-files.txt.
 The replacement launcher artwork is Offthekeys artwork.
 Offthekeys is independent and is not endorsed by the upstream projects.

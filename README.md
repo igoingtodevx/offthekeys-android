@@ -34,7 +34,9 @@ For a local ARM64 build, install JDK 21, the Android SDK command-line tools, Git
 ./build.sh --unsigned
 ```
 
-The script verifies the upstream commit, applies the patch, builds the native libraries and Gradle app, and writes an unsigned, aligned APK to `dist/`. Sign it with your own Android signing key using the SDK's `apksigner` tool. Never commit signing material. A self-built APK cannot update an installation signed by the project maintainer.
+The script verifies the upstream commit, applies the patch, builds the native libraries and Gradle app, and writes an unsigned, aligned APK to `dist/`. For regression testing in the prepared source tree, run `./gradlew :lib:dictate-core:test :app:testDebugUnitTest`. A successful build and unit tests do not replace a real-device installation and dictation test.
+
+Sign it with your own Android signing key using the SDK's `apksigner` tool. Never commit signing material. A self-built APK cannot update an installation signed by the project maintainer.
 
 ## Privacy
 
