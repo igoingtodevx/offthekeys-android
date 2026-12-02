@@ -35,6 +35,6 @@ mapfile -t APK < <(find app/build/outputs/apk/release -maxdepth 1 -name '*-unsig
 OUT="$ROOT/dist/Offthekeys-6.4.0-offthekeys.1-arm64-unsigned.apk"
 cp "${APK[0]}" "$SRC/stripped.apk"
 zip -q -d "$SRC/stripped.apk" 'lib/armeabi-v7a/*' 'lib/x86_64/*' || true
-"$ANDROID_HOME/build-tools/$BUILD_TOOLS/zipalign" -p -f 4 "$SRC/stripped.apk" "$OUT"
+"$ANDROID_HOME/build-tools/$BUILD_TOOLS/zipalign" -P 16 -f 4 "$SRC/stripped.apk" "$OUT"
 (cd "$ROOT/dist" && sha256sum "$(basename "$OUT")" > "$(basename "$OUT").sha256")
 echo "Unsigned APK: $OUT"
