@@ -1,0 +1,11 @@
+/work/
+/dist/
+*.apk
+*.idsig
+*.jks
+*.keystore
+keystore.properties
+local.properties
+.env
+.env.*
+__pycache__/

@@ -1,0 +1,13 @@
+Offthekeys for Android
+Copyright (c) 2026 igoingtodevx (modifications and build tooling)
+
+Based on Dictate Keyboard 6.4.0, copyright 2024-2026 DevEmperor.
+Dictate Keyboard itself is based on FlorisBoard, copyright 2020-2024 The
+FlorisBoard Contributors (original author Patrick Goldinger).
+Apache License 2.0. See LICENSE and UPSTREAM-NOTICE.
+
+The patch in patches/ modifies application branding, the application ID,
+launcher artwork, and availability of the upstream paid cloud provider.
+The complete list of modified upstream files is in patches/modified-files.txt.
+The replacement launcher artwork is Offthekeys artwork.
+Offthekeys is independent and is not endorsed by the upstream projects.
